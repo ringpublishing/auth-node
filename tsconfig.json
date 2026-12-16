@@ -1,0 +1,6 @@
+{
+    "extends": "@ringieraxelspringer/tsconfig",
+    "compilerOptions": {
+        "sourceMap": false
+    }
+}

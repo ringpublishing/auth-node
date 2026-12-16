@@ -1,0 +1,38 @@
+{
+    "name": "@ringpublishing/auth",
+    "description": "Ring platform token verification and exchange",
+    "license": "MIT",
+    "type": "module",
+    "homepage": "https://developer.ringpublishing.com/reference/ring-auth-library.html",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "engines": {
+        "node": "^22||^24||^26"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ringpublishing/auth-node.git"
+    },
+    "scripts": {
+        "build": "tsc",
+        "lint": "npm run lint:js",
+        "lint:js": "eslint",
+        "lint:js:fix": "npm run lint:js -- --fix",
+        "prebuild": "rimraf dist",
+        "prepare": "npm run build",
+        "test": "vitest run --coverage"
+    },
+    "dependencies": {
+        "got": "^16.0.0",
+        "jose": "^6.0.0"
+    },
+    "devDependencies": {
+        "@ringieraxelspringer/eslint-config": "^26.0.0",
+        "@ringieraxelspringer/tsconfig": "^8.0.0",
+        "@types/node": "^26.0.0",
+        "@vitest/coverage-v8": "^5.0.0",
+        "rimraf": "^6.0.0",
+        "typescript": "^6.0.0",
+        "vitest": "^5.0.0"
+    }
+}

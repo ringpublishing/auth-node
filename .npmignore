@@ -1,0 +1,8 @@
+/.idea
+/.vscode
+/CHANGELOG.md
+/coverage
+/eslint.config.js
+/src
+/tests
+/tsconfig.json
