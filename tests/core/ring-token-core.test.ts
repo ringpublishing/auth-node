@@ -70,7 +70,7 @@ describe('verifyTokenCore', () => {
 
         expect(mockedGetJwks).toHaveBeenCalledWith('https://auth.ringpublishing.com');
         expect(mockedJwtVerify).toHaveBeenCalledWith('a.b.c', 'mock-jwks', {
-            algorithms: ['ES256'],
+            algorithms: ['ES256', 'RS256'],
             issuer: 'https://auth.ringpublishing.com'
         });
         expect(mockedAssertRingTokenClaims).toHaveBeenCalledWith(basePayload, { sub: false });

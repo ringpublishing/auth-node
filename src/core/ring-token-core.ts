@@ -6,6 +6,13 @@ import { exchangeTokenRequest } from './exchange.js';
 import { getJwks } from './jwks.js';
 import { resolveRingApiModuleCodeName, type ClaimChecks, type RingTokenClaims } from './types.js';
 
+/**
+ * The only signing algorithms a Ring token may use. `jose` additionally matches the header `alg`
+ * against the key type (and `alg`, when present) of the JWKS entry selected by `kid`, so an `RS256`
+ * token can only be verified by an RSA key and an `ES256` token only by an EC key.
+ */
+export const ALLOWED_SIGNING_ALGORITHMS = ['ES256', 'RS256'];
+
 export function buildAudience(audiencePrefix: string, moduleCodeName: string, spaceUuid: string): string {
     return `${audiencePrefix}:${moduleCodeName}:${spaceUuid}`;
 }
@@ -34,7 +41,7 @@ export async function verifyTokenCore(params: VerifyTokenCoreParams): Promise<{ 
 
     try {
         ({ payload } = await jwtVerify(params.token, jwks, {
-            algorithms: ['ES256'],
+            algorithms: ALLOWED_SIGNING_ALGORITHMS,
             issuer: params.issuerDomain
         }));
     } catch (error) {
